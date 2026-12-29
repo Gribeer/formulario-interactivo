@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>GriBeer · Monta tu evento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f2ab27;--yd:#c9861a;--k:#141414;--g:#6b6b6b;--l:#ececec;--bg:#f6f5f2;--ok:#1d7a46}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--k);min-height:100vh;padding-bottom:86px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,.osw{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:500;letter-spacing:.3px}
+header{background:#fff;border-bottom:4px solid var(--y);position:sticky;top:0;z-index:20}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 16px}
+.hd img{height:44px;display:block;cursor:pointer}
+.crumb{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 6px;font-size:13px;color:var(--g);align-items:center}
+.crumb button{padding:5px 2px;color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.crumb b{color:var(--k);font-weight:500}
+.crumb i{font-style:normal;color:#bbb}
+.dos{font-size:13px;white-space:nowrap;border:1.5px solid var(--k);border-radius:99px;padding:7px 13px;text-decoration:none;color:var(--k)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 30px;position:relative}
+.scr{transform-origin:var(--ox,50%) var(--oy,30%)}
+.scr.in{animation:zin .42s cubic-bezier(.2,.8,.2,1)}
+.scr.out{animation:zout .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes zin{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes zout{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.scr.in,.scr.out{animation:none}}
+.ttl{font-size:30px;line-height:1.15;text-transform:uppercase;margin:6px 0 4px}
+.sub{color:var(--g);font-size:15px;line-height:1.45;max-width:760px;margin-bottom:18px}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tiles.big{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:560px){.tiles,.tiles.big{grid-template-columns:1fr 1fr;gap:10px}.tile h3{font-size:17px}.tile p{font-size:12px}.items{grid-template-columns:1fr 1fr;gap:10px}}
+.items.slim .it .chk{left:auto;right:8px}
+.tile{position:relative;background:#fff;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px) scale(1.015);box-shadow:0 10px 24px rgba(0,0,0,.14);outline:none}
+.tile .ph{aspect-ratio:4/3;background:#fff;width:100%;object-fit:contain;display:block}
+.big .tile .ph{aspect-ratio:1/1}
+.tile .tx{padding:12px 14px 14px;border-top:3px solid var(--y);flex:1}
+.tile h3{font-size:20px;text-transform:uppercase}
+.tile p{font-size:13px;color:var(--g);line-height:1.35;margin-top:4px}
+.tile .bdg{position:absolute;top:10px;right:10px;background:var(--k);color:#fff;font-size:12px;font-weight:700;border-radius:99px;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.tile .go{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.tile .nophoto,.it .nophoto,.ln .nophoto,.nophoto{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#faf3e3,#faf3e3 12px,#f6ecd4 12px,#f6ecd4 24px);color:var(--yd);font-family:Oswald,sans-serif;font-size:34px}
+.grp{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grp h2{font-size:19px;text-transform:uppercase;border-left:5px solid var(--y);padding-left:10px}
+.grp span{font-size:13px;color:var(--g)}
+.note{font-size:13.5px;color:#4a4a4a;background:#fff;border-left:4px solid var(--y);padding:10px 12px;border-radius:0 8px 8px 0;margin:0 0 12px;line-height:1.45;max-width:820px}
+.items{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.it{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.07);position:relative}
+.it.on{border-color:var(--k)}
+.it .ph{aspect-ratio:1/1;width:100%;object-fit:contain;background:#fff;display:block;cursor:zoom-in}
+.it .nophoto{cursor:default;font-size:26px}
+.it .bd{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.it h4{font-size:14.5px;font-weight:500;line-height:1.25}
+.it .ds{font-size:12px;color:var(--g);line-height:1.3}
+.it .pr{font-family:Oswald,sans-serif;font-size:17px;margin-top:auto;padding-top:4px}
+.it .pr small{font-family:Roboto,sans-serif;font-size:11.5px;color:var(--g);font-weight:400}
+.it .act{display:flex;margin-top:6px}
+.add{flex:1;background:var(--k);color:#fff;border-radius:8px;padding:9px 8px;font-size:14px;font-weight:500}
+.add:hover{background:#000}
+.stp{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--y);border-radius:8px;overflow:hidden}
+.stp button{width:40px;height:38px;font-size:21px;font-weight:700}
+.stp button:hover{background:rgba(0,0,0,.1)}
+.stp span{font-weight:700;font-size:15px}
+.it .chk{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:var(--k);color:#fff;font-size:14px;display:none;align-items:center;justify-content:center}
+.it.on .chk{display:flex}
+.items.rad .it{cursor:pointer}
+.items.slim{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.items.slim .it .bd{padding:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--k);color:#fff;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.bari{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.up{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--k);font-size:30px;line-height:1;font-weight:700;flex:none;display:flex;align-items:center;justify-content:center}
+.up:disabled{opacity:.25;cursor:default}
+.tot{flex:1;min-width:0}
+.tot small{display:block;font-size:12px;color:#bdbdbd}
+.tot b{font-family:Oswald,sans-serif;font-size:22px;font-weight:500;color:var(--y)}
+.cta{background:var(--y);color:var(--k);font-weight:700;border-radius:10px;padding:13px 16px;font-size:15px;white-space:nowrap}
+.cta:disabled{opacity:.4;cursor:default}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,760px);max-height:76vh;border-radius:10px;background:#fff;animation:zin .3s}
+.lb p{color:#fff;margin-top:12px;font-size:16px;text-align:center;max-width:680px}
+.lb .x{position:absolute;top:12px;right:14px;color:#fff;font-size:34px;line-height:1;padding:8px}
+.cart{display:grid;gap:22px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.cart{grid-template-columns:1fr}.ttl{font-size:25px}.dos{display:none}.hd img{height:36px}}
+.box{background:#fff;border-radius:14px;padding:16px}
+.box h2{font-size:18px;text-transform:uppercase;margin-bottom:10px}
+.ln{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--l)}
+.ln img,.ln .nophoto{width:46px;height:46px;border-radius:6px;object-fit:contain;flex:none;font-size:16px}
+.ln .nm{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.ln .nm small{display:block;color:var(--g);font-size:12px}
+.ln .pp{font-family:Oswald,sans-serif;font-size:15px;white-space:nowrap;text-align:right}
+.ln .rm{width:30px;height:30px;border-radius:50%;background:var(--l);font-size:16px;flex:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-size:14px}
+.sum b{font-family:Oswald,sans-serif;font-size:26px;font-weight:500}
+.fine{font-size:12px;color:var(--g);line-height:1.4;margin-top:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px 0;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--k);flex:none;margin-top:1px}
+form .f{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:520px){form .f{grid-template-columns:1fr}}
+form label{font-size:12.5px;color:#444;display:flex;flex-direction:column;gap:4px}
+form label.w{grid-column:1/-1}
+form input[type=text],form input[type=email],form input[type=tel],form select,form textarea{font:inherit;font-size:15px;padding:10px 11px;border:1.5px solid #cfcfcf;border-radius:8px;background:#fff;width:100%}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--y);border-color:var(--k)}
+form textarea{min-height:84px;resize:vertical}
+.send{width:100%;background:var(--k);color:#fff;border-radius:10px;padding:15px;font-size:16px;font-weight:700;margin-top:10px}
+.send:disabled{opacity:.5}
+.err{color:#b3261e;font-size:13px;margin-top:8px;min-height:18px}
+.empty{color:var(--g);font-size:14px;padding:14px 0}
+.done{text-align:center;padding:50px 16px}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.inl{display:flex;gap:16px;align-items:center;font-size:14px}
+.inl label{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="hd">
+ <img src="img/logo.png" alt="GriBeer" id="logo">
+ <nav class="crumb" id="crumb" aria-label="Dónde estás"></nav>
+ <a class="dos" href="https://drive.google.com/file/d/1wB22a6BsUwmX5WUxClnL8guXW7nTLxvX/view?usp=sharing" target="_blank" rel="noopener">Ver dossier PDF</a>
+</div></header>
+<main id="stage"></main>
+<div class="bar"><div class="bari">
+ <button class="up" id="up" title="Subir un nivel" aria-label="Subir un nivel">−</button>
+ <div class="tot"><small id="cnt">Aún no has elegido nada</small><b id="tot">0 €</b></div>
+ <button class="cta" id="cta">Ver selección</button>
+</div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p></div>
+<script src="data.js"></script>
+<script>
+(function(){
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyO5qJe8-WXasQXEiMG6amXaZ004dPfrTE9ald-TepemIoMS3SPUdM-d1F9XFBPWR7qdQ/exec';
+var sel={}, form={}, transporte=false, sent=false, lastDepth=0, origin=null;
+var IDX={};
+CATS.forEach(function(c){c.subs.forEach(function(s){s.groups.forEach(function(g){g.items.forEach(function(i){i._c=c;i._s=s;i._g=g;IDX[i.id]=i;});});});});
+try{var sv=JSON.parse(sessionStorage.getItem('gb_sel')||'{}');for(var k in sv)if(IDX[k])sel[k]=sv[k];}catch(e){}
+function save(){try{sessionStorage.setItem('gb_sel',JSON.stringify(sel));}catch(e){}}
+function eur(n){return n.toLocaleString('es-ES')+' €';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function photo(name,alt,cls){
+  if(!name){var d=el('div',(cls||'ph')+' nophoto');d.textContent=ini(alt);return d;}
+  var im=new Image();im.className=cls||'ph';im.alt=alt||'';im.loading='lazy';im.src='img/'+name+'.jpg';
+  im.onerror=function(){var d=el('div',(cls||'ph')+' nophoto');d.textContent=ini(alt);if(im.parentNode)im.parentNode.replaceChild(d,im);};
+  return im;}
+function ini(s){return (s||'').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('');}
+function priceLabel(i){if(i.pl)return i.pl;return i.p?eur(i.p):'Presupuesto';}
+function count(f){var n=0;for(var k in sel){if(!f||f(IDX[k]))n+=sel[k];}return n;}
+function total(){var t=0;for(var k in sel)t+=IDX[k].p*sel[k];if(transporte)t+=60;return t;}
+function route(){var h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);return h;}
+function go(path,ev){if(ev&&ev.currentTarget){var r=ev.currentTarget.getBoundingClientRect();origin=[r.left+r.width/2,r.top+r.height/2];}else origin=null;location.hash='#/'+path;}
+function up(){var r=route();if(!r.length)return;if(r[0]==='seleccion'){history.length>1?history.back():go('');return;}r.pop();go(r.join('/'));}
+function refreshBar(){
+  var n=count(),t=total();
+  document.getElementById('cnt').textContent=n?(n+(n===1?' artículo elegido':' artículos elegidos')):'Aún no has elegido nada';
+  document.getElementById('tot').textContent=eur(t);
+  var r=route();document.getElementById('up').disabled=!r.length||sent;
+  var cta=document.getElementById('cta');cta.style.display=(r[0]==='seleccion'||sent)?'none':'';
+}
+function crumb(parts){
+  var c=document.getElementById('crumb');c.innerHTML='';
+  parts.forEach(function(p,i){
+    if(i){c.appendChild(el('i','', '›'));}
+    if(i===parts.length-1){c.appendChild(el('b','',esc(p[0])));}
+    else{var b=el('button','',esc(p[0]));b.onclick=function(){go(p[1]);};c.appendChild(b);}
+  });
+}
+function show(node,depth){
+  var st=document.getElementById('stage');st.innerHTML='';
+  var w=el('div','scr '+(depth>=lastDepth?'in':'out'));
+  if(origin&&depth>lastDepth){var sr=st.getBoundingClientRect();w.style.setProperty('--ox',(origin[0]-sr.left)+'px');w.style.setProperty('--oy',Math.max(0,origin[1]-sr.top)+'px');}
+  w.appendChild(node);st.appendChild(w);lastDepth=depth;origin=null;window.scrollTo(0,0);refreshBar();
+}
+function tile(t,sub,img,n,path,big){
+  var b=el('button','tile');b.type='button';b.appendChild(photo(img,t));
+  var tx=el('div','tx','<h3>'+esc(t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':''));b.appendChild(tx);
+  if(n)b.appendChild(el('span','bdg',String(n)));
+  b.onclick=function(e){go(path,e);};return b;
+}
+function home(){
+  var f=document.createDocumentFragment();
+  f.appendChild(el('h1','ttl','Monta tu evento'));
+  f.appendChild(el('p','sub','Entra en cada espacio, elige lo que necesitas y pide tu presupuesto. Con el botón <b>−</b> de abajo vuelves un nivel atrás.'));
+  var g=el('div','tiles big');
+  CATS.forEach(function(c){g.appendChild(tile(c.n,c.d,c.img,count(function(i){return i._c===c;}),c.id,true));});
+  f.appendChild(g);crumb([['Inicio','']]);show(f,0);
+}
+function cat(c){
+  var f=document.createDocumentFragment();
+  f.appendChild(el('h1','ttl',esc(c.n)));f.appendChild(el('p','sub',esc(c.d)));
+  var g=el('div','tiles');
+  c.subs.forEach(function(s){var n=0;s.groups.forEach(function(x){n+=x.items.length;});
+    g.appendChild(tile(s.n,n+(n===1?' opción':' opciones'),s.img,count(function(i){return i._s===s;}),c.id+'/'+s.id));});
+  f.appendChild(g);crumb([['Inicio',''],[c.n,c.id]]);show(f,1);
+}
+function card(i,g){
+  var radio=g.type==='radio';
+  var c=el('div','it'+(sel[i.id]?' on':''));c.dataset.id=i.id;
+  var ph=photo(i.img,i.n);c.appendChild(ph);
+  if(ph.tagName==='IMG')ph.onclick=function(e){e.stopPropagation();zoom(ph.src,i.n,i.d);};
+  c.appendChild(el('span','chk','✓'));
+  var bd=el('div','bd','<h4>'+esc(i.n)+'</h4>'+(i.d?'<div class="ds">'+esc(i.d)+'</div>':'')+'<div class="pr">'+esc(priceLabel(i))+(i.p&&!radio&&!i.pl?' <small>/ud</small>':'')+'</div>');
+  var act=el('div','act');bd.appendChild(act);c.appendChild(bd);
+  function paint(){
+    c.classList.toggle('on',!!sel[i.id]);act.innerHTML='';
+    if(radio){var b=el('button','add',sel[i.id]?'Elegido ✓':'Elegir');b.type='button';if(sel[i.id]){b.style.background='var(--y)';b.style.color='var(--k)';}act.appendChild(b);return;}
+    if(!sel[i.id]){var a=el('button','add',i.q?'Pedir presupuesto':'Añadir');a.type='button';a.onclick=function(){sel[i.id]=1;chg();};act.appendChild(a);}
+    else{var s=el('div','stp');var m=el('button','','−');m.type='button';m.setAttribute('aria-label','Quitar uno');var p=el('button','','+');p.type='button';p.setAttribute('aria-label','Añadir uno');
+      m.onclick=function(){sel[i.id]--;if(sel[i.id]<=0)delete sel[i.id];chg();};
+      p.onclick=function(){if(sel[i.id]<(i.max||99))sel[i.id]++;chg();};
+      s.appendChild(m);s.appendChild(el('span','',String(sel[i.id])));s.appendChild(p);act.appendChild(s);}
+  }
+  function chg(){save();paint();refreshBar();}
+  if(radio){c.onclick=function(){var was=sel[i.id];g.items.forEach(function(o){delete sel[o.id];});if(!was)sel[i.id]=1;save();
+      c.parentNode.querySelectorAll('.it').forEach(function(n){n._paint();});refreshBar();};}
+  c._paint=paint;paint();return c;
+}
+function sub(c,s){
+  var f=document.createDocumentFragment();
+  f.appendChild(el('h1','ttl',esc(s.n)));
+  if(s.intro)f.appendChild(el('p','note',esc(s.intro)));
+  s.groups.forEach(function(g){
+    var h=el('div','grp','<h2>'+esc(g.t)+'</h2>'+(g.type==='radio'?'<span>elige una opción</span>':''));f.appendChild(h);
+    if(g.note)f.appendChild(el('p','note',esc(g.note)));
+    var noimg=g.items.every(function(i){return !i.img;});
+    var w=el('div','items'+(g.type==='radio'?' rad':'')+(noimg?' slim':''));
+    g.items.forEach(function(i){var cd=card(i,g);if(noimg){var p=cd.querySelector('.ph');if(p)p.remove();}w.appendChild(cd);});
+    f.appendChild(w);
+  });
+  crumb([['Inicio',''],[c.n,c.id],[s.n,c.id+'/'+s.id]]);show(f,2);
+}
+function zoom(src,t,d){var lb=document.getElementById('lb');lb.querySelector('img').src=src;lb.querySelector('p').textContent=t+(d?' · '+d:'');lb.classList.add('on');}
+document.getElementById('lb').onclick=function(){this.classList.remove('on');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.getElementById('lb');if(lb.classList.contains('on'))lb.classList.remove('on');else if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))up();}});
+function fld(name,label,type,req,ph,wide){return '<label'+(wide?' class="w"':'')+'>'+label+(req?' *':'')+'<input type="'+(type||'text')+'" name="'+name+'"'+(req?' required':'')+' placeholder="'+(ph||'')+'" value="'+esc(form[name]||'')+'"></label>';}
+function cart(){
+  var f=document.createDocumentFragment();
+  f.appendChild(el('h1','ttl','Tu selección'));
+  var wrap=el('div','cart');var left=el('div','box');left.appendChild(el('h2','','Lo que has elegido'));
+  var ids=Object.keys(sel);
+  function redraw(){cart();}
+  if(!ids.length)left.appendChild(el('p','empty','Todavía no has añadido nada. Vuelve al inicio y entra en cada espacio.'));
+  CATS.forEach(function(c){var its=ids.filter(function(k){return IDX[k]._c===c;});if(!its.length)return;
+    left.appendChild(el('div','grp','<h2>'+esc(c.n)+'</h2>'));
+    its.forEach(function(k){var i=IDX[k],q=sel[k];var ln=el('div','ln');ln.appendChild(photo(i.img,i.n,'lnp'));
+      var grpName=(i._g.type==='radio')?i._g.t+': ':'';
+      ln.appendChild(el('div','nm',esc(grpName+i.n)+(q>1?' <b>× '+q+'</b>':'')+'<small>'+esc(i._s.n)+'</small>'));
+      ln.appendChild(el('div','pp',i.p?eur(i.p*q):esc(i.pl&&i.pl.trim()&&i.pl!=='—'?i.pl:(i.pl?'':'Presupuesto'))));
+      var rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label','Quitar '+i.n);rm.onclick=function(){delete sel[k];save();keep();redraw();};ln.appendChild(rm);left.appendChild(ln);});
+  });
+  var ck=el('label','ck','<input type="checkbox" id="trans"'+(transporte?' checked':'')+'><span><b>Solicitar transporte e instalación</b> · desde 60 €. Se recalcula según el pedido y la distancia.</span>');
+  left.appendChild(ck);
+  left.appendChild(el('div','sum','<span>Presupuesto estimado</span><b>'+eur(total())+'</b>'));
+  left.appendChild(el('p','fine','Precios de referencia sin IVA, sujetos a confirmación. Lo marcado como «Presupuesto» te lo valoramos aparte. Audiovisual: alquiler de 3 días de feria.'));
+  wrap.appendChild(left);
+  var right=el('form','box');right.noValidate=true;right.id='frm';
+  right.innerHTML='<h2>Tus datos</h2><div class="f">'+fld('apellidos','Nombre y apellidos','text',1,'Tu nombre y apellidos')+fld('email','Email','email',1,'tu@email.com')+fld('empresa','Empresa','text',1,'Nombre de empresa')+fld('telefono','Teléfono / WhatsApp','tel',1,'+34 000 000 000')+
+   '<label class="w">¿Es en IFEMA?<span class="inl"><label><input type="radio" name="ifema_yn" value="si"'+(form.ifema_yn==='si'?' checked':'')+'> Sí</label><label><input type="radio" name="ifema_yn" value="no"'+(form.ifema_yn!=='si'?' checked':'')+'> No</label></span></label>'+
+   fld('ifema','Nombre de la feria','text',0,'FITUR, MOTORTEC…')+fld('fechas','Fechas del evento','text',1,'dd/mm/aaaa – dd/mm/aaaa')+fld('evento','Ubicación del evento','text',0,'Lugar o pabellón y stand')+fld('cargo','Cargo','text',0,'Tu cargo')+
+   '<label class="w">¿Algo que debamos saber?<textarea name="notas" placeholder="Fechas de montaje, requisitos especiales…">'+esc(form.notas||'')+'</textarea></label>'+
+   '<label>¿Cómo nos conociste?<select name="conociste"><option value="">Selecciona…</option><option>Email / Newsletter</option><option>LinkedIn</option><option>Recomendación</option><option>Feria anterior</option><option>Google</option><option>Redes Sociales</option><option>Otro</option></select></label>'+
+   '<label>¿Ya has trabajado con GriBeer?<select name="cliente"><option value="">Selecciona…</option><option value="si">Sí, ya soy cliente</option><option value="no">No, primera vez</option></select></label></div>'+
+   '<label class="ck"><input type="checkbox" name="privacidad"><span>He leído y acepto la <a href="https://gribeer.com/en/politica-de-privacidad/" target="_blank" rel="noopener">Política de Privacidad</a> de GriBeer y consiento el uso de mis datos para recibir esta propuesta. *</span></label>'+
+   '<button class="send" type="submit">Solicitar presupuesto →</button><p class="err" id="err" role="alert"></p><p class="fine">* Campos obligatorios. Recibirás tu propuesta en menos de 24 h.</p>';
+  wrap.appendChild(right);f.appendChild(wrap);
+  crumb([['Inicio',''],['Tu selección','seleccion']]);show(f,3);
+  if(form.conociste)right.conociste.value=form.conociste;if(form.cliente)right.cliente.value=form.cliente;
+  function keep(){var fr=document.getElementById('frm');if(!fr)return;['apellidos','email','empresa','telefono','ifema','fechas','evento','cargo','notas','conociste','cliente'].forEach(function(n){form[n]=fr[n].value;});form.ifema_yn=fr.ifema_yn.value;}
+  right.addEventListener('input',keep);right.addEventListener('change',keep);
+  document.getElementById('trans').onchange=function(){transporte=this.checked;keep();redraw();};
+  right.onsubmit=function(e){e.preventDefault();keep();send(right);};
+}
+function payload(){
+  var d={idioma:'Español',nombre:'',apellidos:form.apellidos||'',empresa:form.empresa||'',cargo:form.cargo||'',email:form.email||'',telefono:form.telefono||'',
+   ifema:form.ifema_yn==='si'?(form.ifema||'Sí'):'No',evento:form.evento||'',fechas:form.fechas||'',
+   grifo:'',barriles:'',barriles_extra:'',marca:'',vasos:'',extras:[],bebidas:[],nevera96_grande:'No',nevera144_grande:'No',bebidas_impresora:'No',bebidas_impresora_dias:'',
+   barista:'No',barista_granizados:'No',barista_dias:'',barista_ncafes:'',barista_impresora:'No',barista_impresora_dias:'',impresora_dias:'',
+   cat:[],av:[],mob:[],acc:[],accevt:[],transporte:transporte,notas:'',conociste:form.conociste||'',cliente:form.cliente||'',presupuesto:total().toLocaleString('es-ES'),adicional:[]};
+  var lines=[];
+  Object.keys(sel).forEach(function(k){var i=IDX[k],q=sel[k],c=i.code,pr=i.p?(' — '+eur(i.p)+(q>1?'/ud':'')):(i.pl?(i.pl.trim()&&i.pl!=='—'?' — '+i.pl:''):' — presupuesto');
+    lines.push('- '+(q>1?q+' × ':'')+(i._g.type==='radio'?i._g.t+': ':'')+i.n+' ['+i._c.n+' › '+i._s.n+']'+pr);
+    if(!c){d.adicional.push({qty:q,texto:i.n+' ('+i._c.n+')'+pr});return;}
+    var a=c.split(':'),f=a[0],v=a[1];
+    if(f==='X'){d[v]=String(q);}
+    else if(f==='N'){if(sel.beb144&&!sel.beb96)d.nevera144_grande='Sí +35€';else d.nevera96_grande='Sí +35€';}
+    else if(f==='D'){d.extras.push('impresora');d.impresora_dias=v;}
+    else if(f==='B'){if(v==='barista')d.barista='Sí';else d.barista_granizados='Sí';}
+    else if(f==='BD'){d.barista_dias=v;}
+    else if(f==='BN'){d.barista_ncafes=v;}
+    else if(Array.isArray(d[f])){d[f].push(v);if(q>1)d.adicional.push({qty:q-1,texto:i.n+' (unidades adicionales)'+pr});}
+    else{d[f]=v;}
+  });
+  d.notas=(form.notas?form.notas+'\n\n':'')+'SELECCIÓN (formulario interactivo):\n'+lines.join('\n')+(transporte?'\n- Transporte e instalación (desde 60 €)':'');
+  return d;
+}
+function send(fr){
+  var err=document.getElementById('err');err.textContent='';
+  var req=[['apellidos','tu nombre'],['email','tu email'],['empresa','la empresa'],['telefono','un teléfono'],['fechas','las fechas del evento']];
+  for(var x=0;x<req.length;x++){if(!fr[req[x][0]].value.trim()){err.textContent='Falta '+req[x][1]+'.';fr[req[x][0]].focus();return;}}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fr.email.value.trim())){err.textContent='Revisa el email.';fr.email.focus();return;}
+  if(!Object.keys(sel).length){err.textContent='Añade al menos un artículo a tu selección.';return;}
+  if(!fr.privacidad.checked){err.textContent='Tienes que aceptar la política de privacidad.';return;}
+  var btn=fr.querySelector('.send');btn.disabled=true;btn.textContent='Enviando…';
+  var fin=function(){sent=true;sel={};save();done();};
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())}).then(fin).catch(function(){btn.disabled=false;btn.textContent='Solicitar presupuesto →';err.textContent='No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo, o escríbenos a info@gribeer.com.';});
+}
+function done(){var f=el('div','done','<div class="ok">✓</div><h1 class="ttl">¡Solicitud enviada!</h1><p class="sub" style="margin:8px auto 0">Hemos recibido tu selección. Te mandaremos la propuesta en menos de 24 horas.</p>');crumb([['Solicitud enviada','']]);show(f,4);}
+function render(){
+  if(sent){done();return;}
+  var r=route();
+  if(!r.length)return home();
+  if(r[0]==='seleccion')return cart();
+  var c=CATS.filter(function(x){return x.id===r[0];})[0];if(!c)return home();
+  if(r.length===1)return cat(c);
+  var s=c.subs.filter(function(x){return x.id===r[1];})[0];if(!s)return cat(c);
+  sub(c,s);
+}
+window.addEventListener('hashchange',render);
+document.getElementById('up').onclick=up;
+document.getElementById('cta').onclick=function(e){go('seleccion',e);};
+document.getElementById('logo').onclick=function(){go('');};
+window.__gb={payload:payload,sel:sel,IDX:IDX};
+render();
+})();
+</script>
+</body>
+</html>
