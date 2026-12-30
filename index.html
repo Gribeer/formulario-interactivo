@@ -35,6 +35,8 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px 30px;position:relative}
 .sub{color:var(--g);font-size:15px;line-height:1.45;max-width:760px;margin-bottom:18px}
 .tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .tiles.big{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(min-width:561px){.tiles.big{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.tiles.big{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:560px){.tiles,.tiles.big{grid-template-columns:1fr 1fr;gap:10px}.tile h3{font-size:17px}.tile p{font-size:12px}.items{grid-template-columns:1fr 1fr;gap:10px}}
 .items.slim .it .chk{left:auto;right:8px}
 .tile{position:relative;background:#fff;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
@@ -161,7 +163,7 @@ function photo(name,alt,cls){
   return im;}
 function ini(s){return (s||'').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('');}
 function priceLabel(i){if(i.pl)return T(i.pl);return i.p?eur(i.p):T('Presupuesto');}
-function count(f){var n=0;for(var k in sel){if(!f||f(IDX[k]))n+=sel[k];}return n;}
+function count(f){var n=0;for(var k in sel){if(!f||f(IDX[k]))n+=(IDX[k].u==='h'?1:sel[k]);}return n;}
 function total(){var t=0;for(var k in sel)t+=IDX[k].p*sel[k];if(transporte)t+=60;return t;}
 function route(){var h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);return h;}
 function go(path,ev){if(ev&&ev.currentTarget){var r=ev.currentTarget.getBoundingClientRect();origin=[r.left+r.width/2,r.top+r.height/2];}else origin=null;location.hash='#/'+path;}
@@ -215,16 +217,16 @@ function card(i,g){
   var ph=photo(i.img,T(i.n));c.appendChild(ph);
   if(ph.tagName==='IMG')ph.onclick=function(e){e.stopPropagation();zoom(ph.src,T(i.n),T(i.d));};
   c.appendChild(el('span','chk','✓'));
-  var bd=el('div','bd','<h4>'+esc(T(i.n))+'</h4>'+(i.d?'<div class="ds">'+esc(T(i.d))+'</div>':'')+'<div class="pr">'+esc(priceLabel(i))+(i.p&&!radio&&!i.pl?' <small>'+(lang==='en'?'each':'/ud')+'</small>':'')+'</div>');
+  var bd=el('div','bd','<h4>'+esc(T(i.n))+'</h4>'+(i.d?'<div class="ds">'+esc(T(i.d))+'</div>':'')+'<div class="pr">'+esc(priceLabel(i))+(i.p&&!radio&&!i.pl?' <small>'+(i.per?'/'+T(i.per):(lang==='en'?'each':'/ud'))+'</small>':'')+'</div>');
   var act=el('div','act');bd.appendChild(act);c.appendChild(bd);
   function paint(){
     c.classList.toggle('on',!!sel[i.id]);act.innerHTML='';
     if(radio){var b=el('button','add',T(sel[i.id]?'Elegido ✓':'Elegir'));b.type='button';if(sel[i.id]){b.style.background='var(--y)';b.style.color='var(--k)';}act.appendChild(b);return;}
-    if(!sel[i.id]){var a=el('button','add',T(i.q?'Pedir presupuesto':'Añadir'));a.type='button';a.onclick=function(){sel[i.id]=1;chg();};act.appendChild(a);}
+    if(!sel[i.id]){var a=el('button','add',T(i.q?'Pedir presupuesto':'Añadir'));a.type='button';a.onclick=function(){sel[i.id]=i.min||1;chg();};act.appendChild(a);}
     else{var s=el('div','stp');var m=el('button','','−');m.type='button';m.setAttribute('aria-label',T('Quitar uno'));var p=el('button','','+');p.type='button';p.setAttribute('aria-label',T('Añadir uno'));
-      m.onclick=function(){sel[i.id]--;if(sel[i.id]<=0)delete sel[i.id];chg();};
+      m.onclick=function(){sel[i.id]--;if(sel[i.id]<(i.min||1))delete sel[i.id];chg();};
       p.onclick=function(){if(sel[i.id]<(i.max||99))sel[i.id]++;chg();};
-      s.appendChild(m);s.appendChild(el('span','',String(sel[i.id])));s.appendChild(p);act.appendChild(s);}
+      s.appendChild(m);s.appendChild(el('span','',String(sel[i.id])+(i.u?' '+T(i.u):'')));s.appendChild(p);act.appendChild(s);}
   }
   function chg(){save();paint();refreshBar();}
   if(radio){c.onclick=function(){var was=sel[i.id];g.items.forEach(function(o){delete sel[o.id];});if(!was)sel[i.id]=1;save();
@@ -260,14 +262,14 @@ function cart(){
     left.appendChild(el('div','grp','<h2>'+esc(T(c.n))+'</h2>'));
     its.forEach(function(k){var i=IDX[k],q=sel[k];var ln=el('div','ln');ln.appendChild(photo(i.img,T(i.n),'lnp'));
       var grpName=(i._g.type==='radio')?T(i._g.t)+': ':'';
-      ln.appendChild(el('div','nm',esc(grpName+T(i.n))+(q>1?' <b>× '+q+'</b>':'')+'<small>'+esc(T(i._s.n))+'</small>'));
+      ln.appendChild(el('div','nm',esc(grpName+T(i.n))+(i.u?' <b>× '+q+' '+esc(T(i.u))+'</b>':(q>1?' <b>× '+q+'</b>':''))+'<small>'+esc(T(i._s.n))+'</small>'));
       ln.appendChild(el('div','pp',i.p?eur(i.p*q):esc(i.pl&&i.pl.trim()&&i.pl!=='—'?T(i.pl):(i.pl?'':T('Presupuesto')))));
       var rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label',T('Quitar')+' '+T(i.n));rm.onclick=function(){delete sel[k];save();keep();redraw();};ln.appendChild(rm);left.appendChild(ln);});
   });
   var ck=el('label','ck','<input type="checkbox" id="trans"'+(transporte?' checked':'')+'><span>'+T('<b>Solicitar transporte e instalación</b> · desde 60 €. Se recalcula según el pedido y la distancia.')+'</span>');
   left.appendChild(ck);
   left.appendChild(el('div','sum','<span>'+T('Presupuesto estimado')+'</span><b>'+eur(total())+'</b>'));
-  left.appendChild(el('p','fine',T('Precios de referencia sin IVA, sujetos a confirmación. Lo marcado como «Presupuesto» te lo valoramos aparte. Audiovisual: alquiler de 3 días de feria.')));
+  left.appendChild(el('p','fine',T('Precios de referencia sin IVA, sujetos a confirmación. Lo marcado como «Presupuesto» te lo valoramos aparte. Audiovisual: alquiler de 3 días de feria; los televisores, precio por día.')));
   wrap.appendChild(left);
   var right=el('form','box');right.noValidate=true;right.id='frm';
   right.innerHTML='<h2>'+T('Tus datos')+'</h2><div class="f">'+fld('apellidos','Nombre y apellidos','text',1,'Tu nombre y apellidos')+fld('email','Email','email',1,'tu@email.com')+fld('empresa','Empresa','text',1,'Nombre de empresa')+fld('telefono','Teléfono / WhatsApp','tel',1,'+34 000 000 000')+
@@ -293,11 +295,12 @@ function payload(){
    barista:'No',barista_granizados:'No',barista_dias:'',barista_ncafes:'',barista_impresora:'No',barista_impresora_dias:'',impresora_dias:'',
    cat:[],av:[],mob:[],acc:[],accevt:[],transporte:transporte,notas:'',conociste:form.conociste||'',cliente:form.cliente||'',presupuesto:total().toLocaleString('es-ES'),adicional:[]};
   var lines=[];
-  Object.keys(sel).forEach(function(k){var i=IDX[k],q=sel[k],c=i.code,pr=i.p?(' — '+eur(i.p)+(q>1?'/ud':'')):(i.pl?(i.pl.trim()&&i.pl!=='—'?' — '+i.pl:''):' — presupuesto');
-    lines.push('- '+(q>1?q+' × ':'')+(i._g.type==='radio'?i._g.t+': ':'')+i.n+' ['+i._c.n+' › '+i._s.n+']'+pr);
+  Object.keys(sel).forEach(function(k){var i=IDX[k],q=sel[k],c=i.code,pr=i.p?(' — '+eur(i.p)+(i.per?'/'+i.per:(q>1?'/ud':''))):(i.pl?(i.pl.trim()&&i.pl!=='—'?' — '+i.pl:''):' — presupuesto');
+    lines.push('- '+(i.u?q+' '+i.u+' × ':(q>1?q+' × ':''))+(i._g.type==='radio'?i._g.t+': ':'')+i.n+' ['+i._c.n+' › '+i._s.n+']'+pr);
     if(!c){d.adicional.push({qty:q,texto:i.n+' ('+i._c.n+')'+pr});return;}
     var a=c.split(':'),f=a[0],v=a[1];
-    if(f==='X'){d[v]=String(q);}
+    if(f==='P'){if(d.extras.indexOf(v)<0)d.extras.push(v);d.adicional.push({qty:q,texto:i._s.n+' — '+i.n+(i.u==='h'?' (cantidad = horas)':' (cantidad = personas)')+pr});}
+    else if(f==='X'){d[v]=String(q);}
     else if(f==='N'){if(sel.beb144&&!sel.beb96)d.nevera144_grande='Sí +35€';else d.nevera96_grande='Sí +35€';}
     else if(f==='D'){d.extras.push('impresora');d.impresora_dias=v;}
     else if(f==='B'){if(v==='barista')d.barista='Sí';else d.barista_granizados='Sí';}

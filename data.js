@@ -12,9 +12,17 @@ var AVN=[
 ['conf','Webcam Full HD',25],['conf','Webcam 4K',80],['conf','Cámara de videoconferencia para sala',170],['conf','Sistema de videoconferencia completo',235],
 ['imp','Impresora láser B/N Wi-Fi',55],['imp','Impresora láser color Wi-Fi',90],['imp','Multifunción láser color',150],['imp','Multifunción tinta color Wi-Fi',20],['imp','Multifunción color A3',130],
 ['var','Router 4G Wi-Fi (sin SIM)',40],['var','Regleta 6 tomas con protección',10],['var','Cable HDMI 10 m 4K',10],['var','Presentador inalámbrico con puntero',10],['var','Presentador inalámbrico avanzado',35],['var','Consola Nintendo Switch 2',200],['var','Aro de luz LED con trípode',10]];
-function avg(g){var r=[];AVN.forEach(function(a,i){if(a[0]===g){var k=(i<10?'0':'')+i;r.push(it('av'+k,a[1],a[2],'av-'+k,'Alquiler 3 días de feria'));}});return r;}
+function avg(g){var r=[];AVN.forEach(function(a,i){if(a[0]===g){var k=(i<10?'0':'')+i;r.push(g==='tv'?it('av'+k,a[1],a[2],'av-'+k,'Precio por día de alquiler',null,{per:'día'}):it('av'+k,a[1],a[2],'av-'+k,'Alquiler 3 días de feria'));}});return r;}
 function mq(a){return a.map(function(m){return it('m_'+m[0],m[1],0,'m-'+m[0],m[2]||'',null,{q:1});});}
 var DIAS=[it('imp1','1 día',300,'','', 'D:1dia'),it('imp2','2 días',500,'','','D:2dias'),it('imp3','3 días',675,'','','D:3dias'),it('imp4','4 días',800,'','','D:4dias')];
+/* Personal: variantes por jornada e idiomas. pers(prefijo, código) */
+function pers(px,code,img){
+ var P={q:1,pl:'Presupuesto',u:'pers.'},H={q:1,pl:'Presupuesto',u:'h',min:4,max:24};
+ return [
+  {t:'Media jornada (4 horas)',type:'multi',items:[it(px+'m0','Media jornada · sin idiomas',0,img,'4 horas · indica cuántas personas',code,P),it(px+'m1','Media jornada · con idiomas',0,img,'4 horas · inglés u otros idiomas',code,P)]},
+  {t:'Jornada completa (8 horas)',type:'multi',items:[it(px+'c0','Jornada completa · sin idiomas',0,img,'8 horas · indica cuántas personas',code,P),it(px+'c1','Jornada completa · con idiomas',0,img,'8 horas · inglés u otros idiomas',code,P)]},
+  {t:'Elige tus horas (mínimo 4 h)',type:'multi',note:'Marca las horas con + y −. Si necesitas más de una persona, indícalo en los comentarios al enviar.',items:[it(px+'h0','Por horas · sin idiomas',0,img,'Tú eliges las horas · mínimo 4',code,H),it(px+'h1','Por horas · con idiomas',0,img,'Tú eliges las horas · mínimo 4',code,H)]}];
+}
 var CATS=[
 {id:'bebidas',n:'Bebidas',img:'grifo-servicio',d:'Grifos de cerveza, barriles, packs con nevera, fuentes de agua',subs:[
  {id:'cerveza',n:'Cerveza y grifos',img:'grifo-doble',intro:'Grifo GRATIS a partir de 2 barriles (Opción 3). Las opciones 1 y 2 llevan suplemento por la bandeja.',groups:[
@@ -46,8 +54,7 @@ var CATS=[
    it('vintage','Nevera vintage con carrito',140,'carrito-bebidas','','acc:vintage'),it('enfr','Enfriador 4 botellas',90,'','','acc:enfr'),it('champ','Pie champanera',40,'champanera','','accevt:champ')]}]},
  {id:'agua',n:'Fuentes de agua',img:'fuente-agua',groups:[{t:'Agua fría y caliente',type:'multi',items:[
    it('agua','Fuente de agua fría y caliente',130,'fuente-agua','3 botellas de 18,9 L + 300 vasos','bebidas:agua')]}]},
- {id:'personal',n:'Camareros y extras',img:'grifo-servicio',groups:[
-  {t:'Personal',type:'multi',items:[it('cam','Servicio de camareros',0,'grifo-servicio','Mínimo 4 horas','extras:cam',{q:1,pl:'Presupuesto'}),it('aza','Servicio de azafatos/as',0,'','Mínimo 4 horas','extras:azafatos',{q:1,pl:'Presupuesto'})]},
+ {id:'impresora',n:'Impresora de logo comestible',img:'grifo-servicio',groups:[
   {t:'Impresora de logo comestible',type:'radio',f:'impresora',note:'Imprime tu logo sobre cerveza, café o bollería con tinta alimentaria. Máx. 250 impresiones al día.',items:DIAS}]}]},
 {id:'cafe',n:'Café',img:'cafetera-lor',d:'Packs de cafetera con cápsulas y espacio barista con latte art',subs:[
  {id:'packscafe',n:'Packs de café',img:'cafetera-lor',groups:[{t:'Cafetera + cápsulas + vasos, cucharillas, azucarillos y leche',type:'multi',items:[
@@ -84,6 +91,9 @@ var CATS=[
   {t:'Solo el equipo',type:'multi',items:[
    it('pizzaeq','Horno pizza',170,'horno-pizza','','acc:pizzaeq'),it('parrilla','Parrilla sandwichera',120,'parrilla','','acc:parrilla'),it('cpop','Carrito de palomitas profesional',320,'maquina-palomitas','','acc:cpop'),it('chdog','Carrito de perritos calientes',320,'carrito-perritos','','acc:chdog'),it('graneq','Máquina de granizados',240,'granizados','','acc:graneq'),
    it('choc','Fuente de chocolate',65,'','','acc:choc'),it('exprim','Exprimidor eléctrico',50,'','','acc:exprim'),it('airfry','Air fryer doble',80,'','','acc:airfry'),it('micro','Microondas 900 W',100,'','','accevt:micro'),it('lonch','Loncheadora profesional',220,'','','accevt:lonch'),it('induc','Placa de inducción doble',160,'','','accevt:induc')]}]}]},
+{id:'personal',n:'Camareros',img:'grifo-servicio',d:'Camareros y azafatos/as: media jornada, jornada completa o por horas',subs:[
+ {id:'camareros',n:'Camareros',img:'grifo-servicio',intro:'Precio a presupuesto según personas, horas y fechas.',groups:pers('cam','P:cam','grifo-servicio')},
+ {id:'azafatos',n:'Azafatos/as',img:'',intro:'Precio a presupuesto según personas, horas y fechas.',groups:pers('aza','P:azafatos','')}]},
 {id:'mobiliario',n:'Mobiliario',img:'m-mesalix',d:'Packs para stand, sillas, mesas, barras y material de cocina',subs:[
  {id:'packsmob',n:'Packs para stand',img:'mob-mesa-taburetes',groups:[{t:'Packs IFEMA',type:'multi',items:[
    it('basic','Basic pack',170,'mob-mostrador','Mesa baja + 3 sillas · mostrador · papelera','mob:basic'),it('mid','Mid pack',295,'mob-mesa-taburetes','Mesa baja + 3 sillas · mostrador · mesa alta + 2 taburetes · 2 papeleras','mob:mid'),
@@ -101,7 +111,7 @@ var CATS=[
   {t:'Calor y cocción',type:'multi',items:mq([['chaffing','Chafing-dish inox'],['carrocalinte','Armario caliente 20 rejillas'],['calientaplatos','Carro calientaplatos'],['baguetero2','Horno baguetero eléctrico 3.900 W'],['horno-trifasico','Horno trifásico con mesa auxiliar'],['parrilla2','Parrilla de carbón'],['paellero','Paellera con soporte y fuego','Paellera de 60 cm'],['marmita2','Marmita eléctrica 10 L'],['pinduccion2','Placa de inducción'],['placa2','Placa de inducción 2000 W'],['plancha','Plancha eléctrica'],['micro2','Microondas']])},
   {t:'Frío, carros y menaje',type:'multi',items:mq([['arcon2','Arcón congelador 408 L'],['nevera','Nevera de cristal'],['conteiso','Contenedor isotérmico'],['portaplatos','Carro portaplatos 100'],['pasteleria2','Carro de pastelería 15 niveles'],['termo','Termo eléctrico','6/8 L y 16 L con grifo'],['cambro2','Termo isotérmico','9 y 18 L'],['jarratermo','Jarra termo 1,5 L'],['gastro402','Fuente Gastronorm 40 mm'],['gastro65','Fuente Gastronorm 65 mm'],['ovalada','Bandeja ovalada inox'],['redonda2','Fuente redonda inox 35 cm'],['bandeja','Bandeja de acero inoxidable'],['alargador','Alargador enrollable 25 m']])}]}]},
 {id:'av',n:'Audiovisual',img:'av-04',d:'Televisores, pantallas táctiles, tablets, sonido y proyección',subs:[
- {id:'tv',n:'Televisores',img:'av-05',groups:[{t:'Smart TV · alquiler 3 días de feria',type:'multi',items:avg('tv')}]},
+ {id:'tv',n:'Televisores',img:'av-05',groups:[{t:'Smart TV · precio por día',type:'multi',items:avg('tv')}]},
  {id:'mon',n:'Monitores y táctiles',img:'av-13',groups:[{t:'Monitores · alquiler 3 días de feria',type:'multi',items:avg('mon')}]},
  {id:'tab',n:'Tablets',img:'av-16',groups:[{t:'Tablets · alquiler 3 días de feria',type:'multi',items:avg('tab')}]},
  {id:'pc',n:'Ordenadores',img:'av-23',groups:[{t:'Portátiles y mini PC · alquiler 3 días de feria',type:'multi',items:avg('pc')}]},
