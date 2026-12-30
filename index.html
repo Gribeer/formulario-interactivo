@@ -22,6 +22,7 @@ header{background:#fff;border-bottom:4px solid var(--y);position:sticky;top:0;z-
 .crumb button{padding:5px 2px;color:var(--g);text-decoration:underline;text-underline-offset:3px}
 .crumb b{color:var(--k);font-weight:500}
 .crumb i{font-style:normal;color:#bbb}
+.lang{display:flex;border:1.5px solid var(--k);border-radius:99px;overflow:hidden;flex:none}.lang button{padding:6px 10px;font-size:12.5px;font-weight:700}.lang button.on{background:var(--k);color:#fff}
 .dos{font-size:13px;white-space:nowrap;border:1.5px solid var(--k);border-radius:99px;padding:7px 13px;text-decoration:none;color:var(--k)}
 main{max-width:1180px;margin:0 auto;padding:18px 16px 30px;position:relative}
 .scr{transform-origin:var(--ox,50%) var(--oy,30%)}
@@ -87,7 +88,7 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px 30px;position:relative}
 .lb p{color:#fff;margin-top:12px;font-size:16px;text-align:center;max-width:680px}
 .lb .x{position:absolute;top:12px;right:14px;color:#fff;font-size:34px;line-height:1;padding:8px}
 .cart{display:grid;gap:22px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
-@media(max-width:860px){.cart{grid-template-columns:1fr}.ttl{font-size:25px}.dos{display:none}.hd img{height:36px}}
+@media(max-width:860px){.cart{grid-template-columns:1fr}.ttl{font-size:25px}.dos{display:none}.hd img{height:36px}.hd{gap:10px}}
 .box{background:#fff;border-radius:14px;padding:16px}
 .box h2{font-size:18px;text-transform:uppercase;margin-bottom:10px}
 .ln{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--l)}
@@ -122,7 +123,8 @@ form textarea{min-height:84px;resize:vertical}
 <header><div class="hd">
  <img src="img/logo.png" alt="GriBeer" id="logo">
  <nav class="crumb" id="crumb" aria-label="Dónde estás"></nav>
- <a class="dos" href="https://drive.google.com/file/d/1wB22a6BsUwmX5WUxClnL8guXW7nTLxvX/view?usp=sharing" target="_blank" rel="noopener">Ver dossier PDF</a>
+ <div class="lang" id="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+ <a class="dos" id="dos" href="https://drive.google.com/file/d/1wB22a6BsUwmX5WUxClnL8guXW7nTLxvX/view?usp=sharing" target="_blank" rel="noopener">Ver dossier PDF</a>
 </div></header>
 <main id="stage"></main>
 <div class="bar"><div class="bari">
@@ -132,10 +134,19 @@ form textarea{min-height:84px;resize:vertical}
 </div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p></div>
 <script src="data.js"></script>
+<script src="en.js"></script>
 <script>
 (function(){
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyO5qJe8-WXasQXEiMG6amXaZ004dPfrTE9ald-TepemIoMS3SPUdM-d1F9XFBPWR7qdQ/exec';
 var sel={}, form={}, transporte=false, sent=false, lastDepth=0, origin=null;
+var lang='es';
+try{var q=new URLSearchParams(location.search).get('lang');var st=localStorage.getItem('gb_lang');lang=(q||st||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en'));if(lang!=='en')lang='es';if(q)localStorage.setItem('gb_lang',lang);}catch(e){}
+function T(s){return (lang==='en'&&typeof EN!=='undefined'&&EN[s])||s;}
+function statics(){document.documentElement.lang=lang;
+  document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang);});
+  document.getElementById('dos').textContent=T('Ver dossier PDF');document.getElementById('cta').textContent=T('Ver selección');
+  var u=document.getElementById('up');u.title=T('Subir un nivel');u.setAttribute('aria-label',T('Subir un nivel'));
+  document.getElementById('crumb').setAttribute('aria-label',T('Dónde estás'));document.title=lang==='en'?'GriBeer · Build your event':'GriBeer · Monta tu evento';}
 var IDX={};
 CATS.forEach(function(c){c.subs.forEach(function(s){s.groups.forEach(function(g){g.items.forEach(function(i){i._c=c;i._s=s;i._g=g;IDX[i.id]=i;});});});});
 try{var sv=JSON.parse(sessionStorage.getItem('gb_sel')||'{}');for(var k in sv)if(IDX[k])sel[k]=sv[k];}catch(e){}
@@ -149,7 +160,7 @@ function photo(name,alt,cls){
   im.onerror=function(){var d=el('div',(cls||'ph')+' nophoto');d.textContent=ini(alt);if(im.parentNode)im.parentNode.replaceChild(d,im);};
   return im;}
 function ini(s){return (s||'').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('');}
-function priceLabel(i){if(i.pl)return i.pl;return i.p?eur(i.p):'Presupuesto';}
+function priceLabel(i){if(i.pl)return T(i.pl);return i.p?eur(i.p):T('Presupuesto');}
 function count(f){var n=0;for(var k in sel){if(!f||f(IDX[k]))n+=sel[k];}return n;}
 function total(){var t=0;for(var k in sel)t+=IDX[k].p*sel[k];if(transporte)t+=60;return t;}
 function route(){var h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);return h;}
@@ -157,7 +168,7 @@ function go(path,ev){if(ev&&ev.currentTarget){var r=ev.currentTarget.getBounding
 function up(){var r=route();if(!r.length)return;if(r[0]==='seleccion'){history.length>1?history.back():go('');return;}r.pop();go(r.join('/'));}
 function refreshBar(){
   var n=count(),t=total();
-  document.getElementById('cnt').textContent=n?(n+(n===1?' artículo elegido':' artículos elegidos')):'Aún no has elegido nada';
+  document.getElementById('cnt').textContent=n?(n+' '+T(n===1?'artículo elegido':'artículos elegidos')):T('Aún no has elegido nada');
   document.getElementById('tot').textContent=eur(t);
   var r=route();document.getElementById('up').disabled=!r.length||sent;
   var cta=document.getElementById('cta');cta.style.display=(r[0]==='seleccion'||sent)?'none':'';
@@ -166,8 +177,8 @@ function crumb(parts){
   var c=document.getElementById('crumb');c.innerHTML='';
   parts.forEach(function(p,i){
     if(i){c.appendChild(el('i','', '›'));}
-    if(i===parts.length-1){c.appendChild(el('b','',esc(p[0])));}
-    else{var b=el('button','',esc(p[0]));b.onclick=function(){go(p[1]);};c.appendChild(b);}
+    if(i===parts.length-1){c.appendChild(el('b','',esc(T(p[0]))));}
+    else{var b=el('button','',esc(T(p[0])));b.onclick=function(){go(p[1]);};c.appendChild(b);}
   });
 }
 function show(node,depth){
@@ -177,40 +188,40 @@ function show(node,depth){
   w.appendChild(node);st.appendChild(w);lastDepth=depth;origin=null;window.scrollTo(0,0);refreshBar();
 }
 function tile(t,sub,img,n,path,big){
-  var b=el('button','tile');b.type='button';b.appendChild(photo(img,t));
-  var tx=el('div','tx','<h3>'+esc(t)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':''));b.appendChild(tx);
+  var b=el('button','tile');b.type='button';b.appendChild(photo(img,T(t)));
+  var tx=el('div','tx','<h3>'+esc(T(t))+'</h3>'+(sub?'<p>'+esc(T(sub))+'</p>':''));b.appendChild(tx);
   if(n)b.appendChild(el('span','bdg',String(n)));
   b.onclick=function(e){go(path,e);};return b;
 }
 function home(){
   var f=document.createDocumentFragment();
-  f.appendChild(el('h1','ttl','Monta tu evento'));
-  f.appendChild(el('p','sub','Entra en cada espacio, elige lo que necesitas y pide tu presupuesto. Con el botón <b>−</b> de abajo vuelves un nivel atrás.'));
+  f.appendChild(el('h1','ttl',T('Monta tu evento')));
+  f.appendChild(el('p','sub',T('Entra en cada espacio, elige lo que necesitas y pide tu presupuesto. Con el botón <b>−</b> de abajo vuelves un nivel atrás.')));
   var g=el('div','tiles big');
   CATS.forEach(function(c){g.appendChild(tile(c.n,c.d,c.img,count(function(i){return i._c===c;}),c.id,true));});
   f.appendChild(g);crumb([['Inicio','']]);show(f,0);
 }
 function cat(c){
   var f=document.createDocumentFragment();
-  f.appendChild(el('h1','ttl',esc(c.n)));f.appendChild(el('p','sub',esc(c.d)));
+  f.appendChild(el('h1','ttl',esc(T(c.n))));f.appendChild(el('p','sub',esc(T(c.d))));
   var g=el('div','tiles');
   c.subs.forEach(function(s){var n=0;s.groups.forEach(function(x){n+=x.items.length;});
-    g.appendChild(tile(s.n,n+(n===1?' opción':' opciones'),s.img,count(function(i){return i._s===s;}),c.id+'/'+s.id));});
+    g.appendChild(tile(s.n,n+' '+T(n===1?'opción':'opciones'),s.img,count(function(i){return i._s===s;}),c.id+'/'+s.id));});
   f.appendChild(g);crumb([['Inicio',''],[c.n,c.id]]);show(f,1);
 }
 function card(i,g){
   var radio=g.type==='radio';
   var c=el('div','it'+(sel[i.id]?' on':''));c.dataset.id=i.id;
-  var ph=photo(i.img,i.n);c.appendChild(ph);
-  if(ph.tagName==='IMG')ph.onclick=function(e){e.stopPropagation();zoom(ph.src,i.n,i.d);};
+  var ph=photo(i.img,T(i.n));c.appendChild(ph);
+  if(ph.tagName==='IMG')ph.onclick=function(e){e.stopPropagation();zoom(ph.src,T(i.n),T(i.d));};
   c.appendChild(el('span','chk','✓'));
-  var bd=el('div','bd','<h4>'+esc(i.n)+'</h4>'+(i.d?'<div class="ds">'+esc(i.d)+'</div>':'')+'<div class="pr">'+esc(priceLabel(i))+(i.p&&!radio&&!i.pl?' <small>/ud</small>':'')+'</div>');
+  var bd=el('div','bd','<h4>'+esc(T(i.n))+'</h4>'+(i.d?'<div class="ds">'+esc(T(i.d))+'</div>':'')+'<div class="pr">'+esc(priceLabel(i))+(i.p&&!radio&&!i.pl?' <small>'+(lang==='en'?'each':'/ud')+'</small>':'')+'</div>');
   var act=el('div','act');bd.appendChild(act);c.appendChild(bd);
   function paint(){
     c.classList.toggle('on',!!sel[i.id]);act.innerHTML='';
-    if(radio){var b=el('button','add',sel[i.id]?'Elegido ✓':'Elegir');b.type='button';if(sel[i.id]){b.style.background='var(--y)';b.style.color='var(--k)';}act.appendChild(b);return;}
-    if(!sel[i.id]){var a=el('button','add',i.q?'Pedir presupuesto':'Añadir');a.type='button';a.onclick=function(){sel[i.id]=1;chg();};act.appendChild(a);}
-    else{var s=el('div','stp');var m=el('button','','−');m.type='button';m.setAttribute('aria-label','Quitar uno');var p=el('button','','+');p.type='button';p.setAttribute('aria-label','Añadir uno');
+    if(radio){var b=el('button','add',T(sel[i.id]?'Elegido ✓':'Elegir'));b.type='button';if(sel[i.id]){b.style.background='var(--y)';b.style.color='var(--k)';}act.appendChild(b);return;}
+    if(!sel[i.id]){var a=el('button','add',T(i.q?'Pedir presupuesto':'Añadir'));a.type='button';a.onclick=function(){sel[i.id]=1;chg();};act.appendChild(a);}
+    else{var s=el('div','stp');var m=el('button','','−');m.type='button';m.setAttribute('aria-label',T('Quitar uno'));var p=el('button','','+');p.type='button';p.setAttribute('aria-label',T('Añadir uno'));
       m.onclick=function(){sel[i.id]--;if(sel[i.id]<=0)delete sel[i.id];chg();};
       p.onclick=function(){if(sel[i.id]<(i.max||99))sel[i.id]++;chg();};
       s.appendChild(m);s.appendChild(el('span','',String(sel[i.id])));s.appendChild(p);act.appendChild(s);}
@@ -222,11 +233,11 @@ function card(i,g){
 }
 function sub(c,s){
   var f=document.createDocumentFragment();
-  f.appendChild(el('h1','ttl',esc(s.n)));
-  if(s.intro)f.appendChild(el('p','note',esc(s.intro)));
+  f.appendChild(el('h1','ttl',esc(T(s.n))));
+  if(s.intro)f.appendChild(el('p','note',esc(T(s.intro))));
   s.groups.forEach(function(g){
-    var h=el('div','grp','<h2>'+esc(g.t)+'</h2>'+(g.type==='radio'?'<span>elige una opción</span>':''));f.appendChild(h);
-    if(g.note)f.appendChild(el('p','note',esc(g.note)));
+    var h=el('div','grp','<h2>'+esc(T(g.t))+'</h2>'+(g.type==='radio'?'<span>'+T('elige una opción')+'</span>':''));f.appendChild(h);
+    if(g.note)f.appendChild(el('p','note',esc(T(g.note))));
     var noimg=g.items.every(function(i){return !i.img;});
     var w=el('div','items'+(g.type==='radio'?' rad':'')+(noimg?' slim':''));
     g.items.forEach(function(i){var cd=card(i,g);if(noimg){var p=cd.querySelector('.ph');if(p)p.remove();}w.appendChild(cd);});
@@ -237,36 +248,36 @@ function sub(c,s){
 function zoom(src,t,d){var lb=document.getElementById('lb');lb.querySelector('img').src=src;lb.querySelector('p').textContent=t+(d?' · '+d:'');lb.classList.add('on');}
 document.getElementById('lb').onclick=function(){this.classList.remove('on');};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.getElementById('lb');if(lb.classList.contains('on'))lb.classList.remove('on');else if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))up();}});
-function fld(name,label,type,req,ph,wide){return '<label'+(wide?' class="w"':'')+'>'+label+(req?' *':'')+'<input type="'+(type||'text')+'" name="'+name+'"'+(req?' required':'')+' placeholder="'+(ph||'')+'" value="'+esc(form[name]||'')+'"></label>';}
+function fld(name,label,type,req,ph,wide){return '<label'+(wide?' class="w"':'')+'>'+T(label)+(req?' *':'')+'<input type="'+(type||'text')+'" name="'+name+'"'+(req?' required':'')+' placeholder="'+esc(T(ph||''))+'" value="'+esc(form[name]||'')+'"></label>';}
 function cart(){
   var f=document.createDocumentFragment();
-  f.appendChild(el('h1','ttl','Tu selección'));
-  var wrap=el('div','cart');var left=el('div','box');left.appendChild(el('h2','','Lo que has elegido'));
+  f.appendChild(el('h1','ttl',T('Tu selección')));
+  var wrap=el('div','cart');var left=el('div','box');left.appendChild(el('h2','',T('Lo que has elegido')));
   var ids=Object.keys(sel);
   function redraw(){cart();}
-  if(!ids.length)left.appendChild(el('p','empty','Todavía no has añadido nada. Vuelve al inicio y entra en cada espacio.'));
+  if(!ids.length)left.appendChild(el('p','empty',T('Todavía no has añadido nada. Vuelve al inicio y entra en cada espacio.')));
   CATS.forEach(function(c){var its=ids.filter(function(k){return IDX[k]._c===c;});if(!its.length)return;
-    left.appendChild(el('div','grp','<h2>'+esc(c.n)+'</h2>'));
-    its.forEach(function(k){var i=IDX[k],q=sel[k];var ln=el('div','ln');ln.appendChild(photo(i.img,i.n,'lnp'));
-      var grpName=(i._g.type==='radio')?i._g.t+': ':'';
-      ln.appendChild(el('div','nm',esc(grpName+i.n)+(q>1?' <b>× '+q+'</b>':'')+'<small>'+esc(i._s.n)+'</small>'));
-      ln.appendChild(el('div','pp',i.p?eur(i.p*q):esc(i.pl&&i.pl.trim()&&i.pl!=='—'?i.pl:(i.pl?'':'Presupuesto'))));
-      var rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label','Quitar '+i.n);rm.onclick=function(){delete sel[k];save();keep();redraw();};ln.appendChild(rm);left.appendChild(ln);});
+    left.appendChild(el('div','grp','<h2>'+esc(T(c.n))+'</h2>'));
+    its.forEach(function(k){var i=IDX[k],q=sel[k];var ln=el('div','ln');ln.appendChild(photo(i.img,T(i.n),'lnp'));
+      var grpName=(i._g.type==='radio')?T(i._g.t)+': ':'';
+      ln.appendChild(el('div','nm',esc(grpName+T(i.n))+(q>1?' <b>× '+q+'</b>':'')+'<small>'+esc(T(i._s.n))+'</small>'));
+      ln.appendChild(el('div','pp',i.p?eur(i.p*q):esc(i.pl&&i.pl.trim()&&i.pl!=='—'?T(i.pl):(i.pl?'':T('Presupuesto')))));
+      var rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label',T('Quitar')+' '+T(i.n));rm.onclick=function(){delete sel[k];save();keep();redraw();};ln.appendChild(rm);left.appendChild(ln);});
   });
-  var ck=el('label','ck','<input type="checkbox" id="trans"'+(transporte?' checked':'')+'><span><b>Solicitar transporte e instalación</b> · desde 60 €. Se recalcula según el pedido y la distancia.</span>');
+  var ck=el('label','ck','<input type="checkbox" id="trans"'+(transporte?' checked':'')+'><span>'+T('<b>Solicitar transporte e instalación</b> · desde 60 €. Se recalcula según el pedido y la distancia.')+'</span>');
   left.appendChild(ck);
-  left.appendChild(el('div','sum','<span>Presupuesto estimado</span><b>'+eur(total())+'</b>'));
-  left.appendChild(el('p','fine','Precios de referencia sin IVA, sujetos a confirmación. Lo marcado como «Presupuesto» te lo valoramos aparte. Audiovisual: alquiler de 3 días de feria.'));
+  left.appendChild(el('div','sum','<span>'+T('Presupuesto estimado')+'</span><b>'+eur(total())+'</b>'));
+  left.appendChild(el('p','fine',T('Precios de referencia sin IVA, sujetos a confirmación. Lo marcado como «Presupuesto» te lo valoramos aparte. Audiovisual: alquiler de 3 días de feria.')));
   wrap.appendChild(left);
   var right=el('form','box');right.noValidate=true;right.id='frm';
-  right.innerHTML='<h2>Tus datos</h2><div class="f">'+fld('apellidos','Nombre y apellidos','text',1,'Tu nombre y apellidos')+fld('email','Email','email',1,'tu@email.com')+fld('empresa','Empresa','text',1,'Nombre de empresa')+fld('telefono','Teléfono / WhatsApp','tel',1,'+34 000 000 000')+
-   '<label class="w">¿Es en IFEMA?<span class="inl"><label><input type="radio" name="ifema_yn" value="si"'+(form.ifema_yn==='si'?' checked':'')+'> Sí</label><label><input type="radio" name="ifema_yn" value="no"'+(form.ifema_yn!=='si'?' checked':'')+'> No</label></span></label>'+
+  right.innerHTML='<h2>'+T('Tus datos')+'</h2><div class="f">'+fld('apellidos','Nombre y apellidos','text',1,'Tu nombre y apellidos')+fld('email','Email','email',1,'tu@email.com')+fld('empresa','Empresa','text',1,'Nombre de empresa')+fld('telefono','Teléfono / WhatsApp','tel',1,'+34 000 000 000')+
+   '<label class="w">'+T('¿Es en IFEMA?')+'<span class="inl"><label><input type="radio" name="ifema_yn" value="si"'+(form.ifema_yn==='si'?' checked':'')+'> '+T('Sí')+'</label><label><input type="radio" name="ifema_yn" value="no"'+(form.ifema_yn!=='si'?' checked':'')+'> '+T('No')+'</label></span></label>'+
    fld('ifema','Nombre de la feria','text',0,'FITUR, MOTORTEC…')+fld('fechas','Fechas del evento','text',1,'dd/mm/aaaa – dd/mm/aaaa')+fld('evento','Ubicación del evento','text',0,'Lugar o pabellón y stand')+fld('cargo','Cargo','text',0,'Tu cargo')+
-   '<label class="w">¿Algo que debamos saber?<textarea name="notas" placeholder="Fechas de montaje, requisitos especiales…">'+esc(form.notas||'')+'</textarea></label>'+
-   '<label>¿Cómo nos conociste?<select name="conociste"><option value="">Selecciona…</option><option>Email / Newsletter</option><option>LinkedIn</option><option>Recomendación</option><option>Feria anterior</option><option>Google</option><option>Redes Sociales</option><option>Otro</option></select></label>'+
-   '<label>¿Ya has trabajado con GriBeer?<select name="cliente"><option value="">Selecciona…</option><option value="si">Sí, ya soy cliente</option><option value="no">No, primera vez</option></select></label></div>'+
-   '<label class="ck"><input type="checkbox" name="privacidad"><span>He leído y acepto la <a href="https://gribeer.com/en/politica-de-privacidad/" target="_blank" rel="noopener">Política de Privacidad</a> de GriBeer y consiento el uso de mis datos para recibir esta propuesta. *</span></label>'+
-   '<button class="send" type="submit">Solicitar presupuesto →</button><p class="err" id="err" role="alert"></p><p class="fine">* Campos obligatorios. Recibirás tu propuesta en menos de 24 h.</p>';
+   '<label class="w">'+T('¿Algo que debamos saber?')+'<textarea name="notas" placeholder="'+T('Fechas de montaje, requisitos especiales…')+'">'+esc(form.notas||'')+'</textarea></label>'+
+   '<label>'+T('¿Cómo nos conociste?')+'<select name="conociste"><option value="">'+T('Selecciona…')+'</option>'+['Email / Newsletter','LinkedIn','Recomendación','Feria anterior','Google','Redes Sociales','Otro'].map(function(o){return '<option value="'+o+'">'+T(o)+'</option>';}).join('')+'</select></label>'+
+   '<label>'+T('¿Ya has trabajado con GriBeer?')+'<select name="cliente"><option value="">'+T('Selecciona…')+'</option><option value="si">'+T('Sí, ya soy cliente')+'</option><option value="no">'+T('No, primera vez')+'</option></select></label></div>'+
+   '<label class="ck"><input type="checkbox" name="privacidad"><span>'+(lang==='en'?EN.PRIV:'He leído y acepto la <a href="https://gribeer.com/politica-de-privacidad/" target="_blank" rel="noopener">Política de Privacidad</a> de GriBeer y consiento el uso de mis datos para recibir esta propuesta. *')+'</span></label>'+
+   '<button class="send" type="submit">'+T('Solicitar presupuesto →')+'</button><p class="err" id="err" role="alert"></p><p class="fine">'+T('* Campos obligatorios. Recibirás tu propuesta en menos de 24 h.')+'</p>';
   wrap.appendChild(right);f.appendChild(wrap);
   crumb([['Inicio',''],['Tu selección','seleccion']]);show(f,3);
   if(form.conociste)right.conociste.value=form.conociste;if(form.cliente)right.cliente.value=form.cliente;
@@ -276,7 +287,7 @@ function cart(){
   right.onsubmit=function(e){e.preventDefault();keep();send(right);};
 }
 function payload(){
-  var d={idioma:'Español',nombre:'',apellidos:form.apellidos||'',empresa:form.empresa||'',cargo:form.cargo||'',email:form.email||'',telefono:form.telefono||'',
+  var d={idioma:lang==='en'?'English':'Español',nombre:'',apellidos:form.apellidos||'',empresa:form.empresa||'',cargo:form.cargo||'',email:form.email||'',telefono:form.telefono||'',
    ifema:form.ifema_yn==='si'?(form.ifema||'Sí'):'No',evento:form.evento||'',fechas:form.fechas||'',
    grifo:'',barriles:'',barriles_extra:'',marca:'',vasos:'',extras:[],bebidas:[],nevera96_grande:'No',nevera144_grande:'No',bebidas_impresora:'No',bebidas_impresora_dias:'',
    barista:'No',barista_granizados:'No',barista_dias:'',barista_ncafes:'',barista_impresora:'No',barista_impresora_dias:'',impresora_dias:'',
@@ -301,15 +312,15 @@ function payload(){
 function send(fr){
   var err=document.getElementById('err');err.textContent='';
   var req=[['apellidos','tu nombre'],['email','tu email'],['empresa','la empresa'],['telefono','un teléfono'],['fechas','las fechas del evento']];
-  for(var x=0;x<req.length;x++){if(!fr[req[x][0]].value.trim()){err.textContent='Falta '+req[x][1]+'.';fr[req[x][0]].focus();return;}}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fr.email.value.trim())){err.textContent='Revisa el email.';fr.email.focus();return;}
-  if(!Object.keys(sel).length){err.textContent='Añade al menos un artículo a tu selección.';return;}
-  if(!fr.privacidad.checked){err.textContent='Tienes que aceptar la política de privacidad.';return;}
-  var btn=fr.querySelector('.send');btn.disabled=true;btn.textContent='Enviando…';
+  for(var x=0;x<req.length;x++){if(!fr[req[x][0]].value.trim()){err.textContent=T('Falta '+req[x][1]+'.');fr[req[x][0]].focus();return;}}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fr.email.value.trim())){err.textContent=T('Revisa el email.');fr.email.focus();return;}
+  if(!Object.keys(sel).length){err.textContent=T('Añade al menos un artículo a tu selección.');return;}
+  if(!fr.privacidad.checked){err.textContent=T('Tienes que aceptar la política de privacidad.');return;}
+  var btn=fr.querySelector('.send');btn.disabled=true;btn.textContent=T('Enviando…');
   var fin=function(){sent=true;sel={};save();done();};
-  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())}).then(fin).catch(function(){btn.disabled=false;btn.textContent='Solicitar presupuesto →';err.textContent='No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo, o escríbenos a info@gribeer.com.';});
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())}).then(fin).catch(function(){btn.disabled=false;btn.textContent=T('Solicitar presupuesto →');err.textContent=T('No se ha podido enviar. Comprueba tu conexión y vuelve a intentarlo, o escríbenos a info@gribeer.com.');});
 }
-function done(){var f=el('div','done','<div class="ok">✓</div><h1 class="ttl">¡Solicitud enviada!</h1><p class="sub" style="margin:8px auto 0">Hemos recibido tu selección. Te mandaremos la propuesta en menos de 24 horas.</p>');crumb([['Solicitud enviada','']]);show(f,4);}
+function done(){var f=el('div','done','<div class="ok">✓</div><h1 class="ttl">'+T('¡Solicitud enviada!')+'</h1><p class="sub" style="margin:8px auto 0">'+T('Hemos recibido tu selección. Te mandaremos la propuesta en menos de 24 horas.')+'</p>');crumb([['Solicitud enviada','']]);show(f,4);}
 function render(){
   if(sent){done();return;}
   var r=route();
@@ -324,8 +335,9 @@ window.addEventListener('hashchange',render);
 document.getElementById('up').onclick=up;
 document.getElementById('cta').onclick=function(e){go('seleccion',e);};
 document.getElementById('logo').onclick=function(){go('');};
+document.getElementById('lang').onclick=function(e){var l=e.target&&e.target.dataset&&e.target.dataset.l;if(!l||l===lang)return;lang=l;try{localStorage.setItem('gb_lang',l);}catch(x){}statics();render();};
 window.__gb={payload:payload,sel:sel,IDX:IDX};
-render();
+statics();render();
 })();
 </script>
 </body>
